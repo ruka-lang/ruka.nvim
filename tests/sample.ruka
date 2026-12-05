@@ -1,0 +1,9 @@
+/** A point in 2D space. */
+const point = record { x: f64, y: f64 }
+
+const length (self) = (): f64 => (self.x * self.x + self.y * self.y).sqrt()
+
+const main = () {
+    let p = point.{x = 3.0, y = 4.0}
+    println("length: {p.length()}")
+}
