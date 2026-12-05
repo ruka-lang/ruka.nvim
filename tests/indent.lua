@@ -83,8 +83,8 @@ check(
 
 check(
     indents_for({
-        "const fib = (n: int): int =>",
-        "    if n < 2 => n else => fib(n - 1)",
+        "const area = (s: rect): f64 =>",
+        "    s.width * s.height",
         "const next = 1",
     }),
     { 0, 4, 0 },
