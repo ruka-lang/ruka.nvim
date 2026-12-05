@@ -4,8 +4,8 @@ local M = {}
 local plugin_root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h:h")
 
 M.config = {
-    -- Path to a tree-sitter-ruka checkout. When unset, a sibling checkout
-    -- (../tree-sitter-ruka) is used if present, otherwise grammar_url is cloned.
+    -- Path to a local tree-sitter-ruka checkout, for working on the grammar.
+    -- When unset, grammar_url is cloned into Neovim's cache directory.
     grammar_path = nil,
     grammar_url = "https://github.com/ruka-lang/tree-sitter-ruka",
 }
@@ -24,11 +24,6 @@ end
 local function grammar_directory()
     if M.config.grammar_path then
         return vim.fn.fnamemodify(vim.fn.expand(M.config.grammar_path), ":p")
-    end
-
-    local sibling = vim.fs.normalize(plugin_root .. "/../tree-sitter-ruka")
-    if vim.fn.isdirectory(sibling) == 1 then
-        return sibling
     end
 
     local clone = vim.fn.stdpath("cache") .. "/ruka.nvim/tree-sitter-ruka"

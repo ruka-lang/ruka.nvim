@@ -30,7 +30,12 @@ local function captures_at(row, col)
     return names
 end
 
+-- Start from a fresh clone so the test exercises fetching the grammar repo.
+local grammar_clone = vim.fn.stdpath("cache") .. "/ruka.nvim/tree-sitter-ruka"
+vim.fn.delete(grammar_clone, "rf")
+
 require("ruka").build()
+check(vim.uv.fs_stat(grammar_clone .. "/src/parser.c") ~= nil, "build clones the tree-sitter-ruka repo")
 check(vim.uv.fs_stat(plugin_root .. "/parser/ruka.so") ~= nil, "build writes parser/ruka.so")
 check(vim.uv.fs_stat(plugin_root .. "/queries/ruka/highlights.scm") ~= nil, "build copies highlight queries")
 

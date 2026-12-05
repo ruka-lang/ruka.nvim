@@ -10,7 +10,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-    dir = "~/ruka-lang/ruka.nvim",
+    "ruka-lang/ruka.nvim",
     ft = "ruka",
     build = function()
         require("ruka").build()
@@ -20,7 +20,7 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 `build` compiles the parser into `parser/ruka.so` and copies the highlight queries into `queries/ruka/`. Run `:RukaBuild` again after the grammar changes, then restart Neovim.
 
-The grammar is taken from a sibling `tree-sitter-ruka` checkout when there is one, otherwise it is cloned. To use another checkout:
+The grammar is cloned from [tree-sitter-ruka](https://github.com/ruka-lang/tree-sitter-ruka) into Neovim's cache directory, and pulled again on each build. To build from a local checkout instead, for example while working on the grammar:
 
 ```lua
 require("ruka").setup({ grammar_path = "~/src/tree-sitter-ruka" })
