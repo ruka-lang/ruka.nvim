@@ -2,7 +2,7 @@
 [![License: APACHE](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) |
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Neovim support for the `Ruka` programming language: filetype detection, buffer settings, and tree-sitter syntax highlighting. Requires Neovim 0.12 or later; it uses Neovim's built-in tree-sitter support and does not need nvim-treesitter. Building the parser needs a C compiler (`cc`).
+Neovim support for the `Ruka` programming language: filetype detection, buffer settings, indentation, and tree-sitter syntax highlighting. Requires Neovim 0.12 or later; it uses Neovim's built-in tree-sitter support and does not need nvim-treesitter. Building the parser needs a C compiler (`cc`).
 
 ## Install
 
@@ -30,6 +30,7 @@ require("ruka").setup({ grammar_path = "~/src/tree-sitter-ruka" })
 
 ```sh
 nvim --headless --clean -l tests/smoke.lua
+nvim --headless --clean -l tests/indent.lua
 ```
 
 # License
