@@ -64,7 +64,7 @@ check(
 check(
     indents_for({
         "const main = () {",
-        "    let p = point.{",
+        "    let p = point{",
         "        x = 1.0",
         "    }",
         "    if ready {",
@@ -83,12 +83,14 @@ check(
 
 check(
     indents_for({
-        "const area = (s: rect): f64 =>",
-        "    s.width * s.height",
-        "const next = 1",
+        "const area = match (s) {",
+        "    circle(r) =>",
+        "        3.14159 * r * r,",
+        "    empty => 0.0,",
+        "}",
     }),
-    { 0, 4, 0 },
-    "a body after a trailing `=>` is indented for one line"
+    { 0, 4, 8, 4, 0 },
+    "a match arm body after a trailing `=>` is indented for one line"
 )
 
 check(

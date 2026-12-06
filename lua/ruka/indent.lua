@@ -1,5 +1,5 @@
 -- Bracket-based indentation for Ruka. Ruka's structure is delimited by
--- brackets (`{}`, `.{}`, `()`, `[]`), so the indent of a line follows from
+-- brackets (`{}`, `()`, `[]`), so the indent of a line follows from
 -- the brackets left open on the line above, plus one rule for bodies written
 -- on the line after a trailing `=>` or `=`.
 --
