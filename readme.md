@@ -2,7 +2,7 @@
 [![License: APACHE](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) |
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Neovim support for the `Ruka` programming language: filetype detection, buffer settings, indentation, and tree-sitter syntax highlighting. Requires Neovim 0.12 or later; it uses Neovim's built-in tree-sitter support and does not need nvim-treesitter. Building the parser needs a C compiler (`cc`).
+Neovim support for the `Ruka` programming language: filetype detection, buffer settings, indentation, tree-sitter syntax highlighting, and the language server. Requires Neovim 0.12 or later; it uses Neovim's built-in tree-sitter support and does not need nvim-treesitter. Building the parser needs a C compiler (`cc`).
 
 ## Install
 
@@ -26,11 +26,23 @@ The grammar is cloned from [tree-sitter-ruka](https://github.com/ruka-lang/tree-
 require("ruka").setup({ grammar_path = "~/src/tree-sitter-ruka" })
 ```
 
+## Language server
+
+When the `ruka` tool is on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`, through Neovim's built-in client. It shows the errors `ruka check` would report as you type, goes to where a name is declared (`gd`, or `vim.lsp.buf.definition()`), and shows a name's type and doc comment (`K`). Without the tool nothing is started, and highlighting works as before.
+
+To use a `ruka` that is not on the `PATH`, or to start no server:
+
+```lua
+require("ruka").setup({ server = { "~/src/ruka/bin/ruka", "lsp" } })
+require("ruka").setup({ server = false })
+```
+
 ## Tests
 
 ```sh
 nvim --headless --clean -l tests/smoke.lua
 nvim --headless --clean -l tests/indent.lua
+RUKA=~/src/ruka/bin/ruka nvim --headless --clean -l tests/server.lua
 ```
 
 # License

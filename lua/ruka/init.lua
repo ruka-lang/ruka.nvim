@@ -8,10 +8,35 @@ M.config = {
     -- When unset, grammar_url is cloned into Neovim's cache directory.
     grammar_path = nil,
     grammar_url = "https://github.com/ruka-lang/tree-sitter-ruka",
+    -- The command that starts the language server, which is part of the `ruka`
+    -- tool. Set to false to start no server.
+    server = { "ruka", "lsp" },
 }
 
 function M.setup(options)
     M.config = vim.tbl_deep_extend("force", M.config, options or {})
+end
+
+-- Starts the language server for a buffer, or joins the buffer to a server
+-- already running for the same folder. Nothing is done, and nothing is said,
+-- when the tool is not installed: highlighting works without it.
+function M.start_server(buffer)
+    local command = M.config.server
+    if not command then
+        return
+    end
+
+    command = { vim.fn.expand(command[1]), unpack(command, 2) }
+    if vim.fn.executable(command[1]) ~= 1 then
+        return
+    end
+
+    -- A package is the folder that holds a package.ruka. A lone file is served
+    -- from its own folder.
+    local root = vim.fs.root(buffer, { "package.ruka", ".git" })
+        or vim.fs.dirname(vim.api.nvim_buf_get_name(buffer))
+
+    vim.lsp.start({ name = "ruka", cmd = command, root_dir = root }, { bufnr = buffer })
 end
 
 local function run(command)

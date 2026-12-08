@@ -18,3 +18,5 @@ local started = pcall(vim.treesitter.start)
 if not started then
     vim.notify_once("ruka.nvim: no Ruka parser yet, run :RukaBuild", vim.log.levels.WARN)
 end
+
+require("ruka").start_server(vim.api.nvim_get_current_buf())
